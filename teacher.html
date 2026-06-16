@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emoji Texts — Teacher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#26242b; --ink-soft:#5b5763; --page:#e9edf2; --card:#fff; --line:#e4e2e8;
+    --rounded:'M PLUS Rounded 1c','Noto Sans JP',sans-serif;
+    --body:'Noto Sans JP',sans-serif;
+    --ios:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,system-ui,sans-serif;
+    --blue:#007AFF;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;font-family:var(--body);color:var(--ink);line-height:1.55;
+    background:
+      radial-gradient(1200px 600px at 12% -12%,#f6e9f0 0%,transparent 55%),
+      radial-gradient(1000px 600px at 100% -5%,#e4f3ec 0%,transparent 50%),
+      var(--page);
+    min-height:100vh;
+  }
+  .t-love{--accent:#f0608c;--soft:#ffe4ec;}
+  .t-mom{--accent:#16a85e;--soft:#d9f4e5;}
+  .t-bestie{--accent:#8b5cf6;--soft:#ece2ff;}
+  .t-work{--accent:#3b7fc4;--soft:#dcebf8;}
+  .t-club{--accent:#ef8a3c;--soft:#ffe9d4;}
+
+  /* ---------- iOS top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;backdrop-filter:saturate(1.4) blur(18px);
+    background:rgba(247,247,249,.86);border-bottom:.5px solid rgba(0,0,0,.16);
+    display:flex;align-items:center;gap:14px;padding:9px 18px;flex-wrap:wrap;
+    font-family:var(--ios);
+  }
+  .brand{font-weight:600;font-size:17px;letter-spacing:-.02em;color:#1c1c1e;}
+  .right{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .seg{display:inline-flex;background:rgba(118,118,128,.12);border-radius:9px;padding:2px;}
+  .seg button{
+    border:0;background:transparent;border-radius:7px;padding:6px 18px;
+    font-family:var(--ios);font-weight:500;font-size:13px;color:#1c1c1e;cursor:pointer;
+    transition:background .18s ease, box-shadow .18s ease;-webkit-tap-highlight-color:transparent;
+  }
+  .seg button.active{background:#fff;font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04);}
+  .seg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .btn-plain{background:transparent;border:0;color:var(--blue);font-family:var(--ios);font-size:15px;font-weight:400;cursor:pointer;padding:6px 4px;-webkit-tap-highlight-color:transparent;}
+  .btn-plain:hover{opacity:.7;}
+  .btn-ios{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:8px 16px;font-family:var(--ios);font-weight:600;font-size:14px;cursor:pointer;transition:filter .15s;-webkit-tap-highlight-color:transparent;}
+  .btn-ios:hover{filter:brightness(1.07);}
+  .btn-ios:active{filter:brightness(.93);}
+  .btn-plain:focus-visible,.btn-ios:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+
+  .tag-teacher{font-family:var(--ios);font-weight:600;font-size:10px;letter-spacing:.06em;color:#fff;background:#1c1c1e;border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:2px;}
+
+  main{max-width:1040px;margin:0 auto;padding:26px 20px 80px;}
+  .tabview[hidden]{display:none;}
+
+  /* Peek button on teacher worksheet */
+  .keybtn{margin-left:auto;border:1px solid var(--accent);color:var(--accent);background:transparent;font-family:var(--rounded);font-weight:700;font-size:11.5px;border-radius:999px;padding:5px 11px;cursor:pointer;transition:.15s;white-space:nowrap;}
+  .keybtn:hover,.keybtn:focus-visible{background:var(--accent);color:#fff;}
+  .say{font-size:11.5px;color:var(--ink-soft);margin-top:4px;padding:0 5px;max-width:30ch;font-style:italic;display:none;}
+  .msg.in .say{text-align:left;} .msg.out .say{text-align:right;}
+  .phone.show-key .say{display:block;}
+
+  /* Answer key */
+  .akintro{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 18px;margin-bottom:20px;font-size:14px;color:var(--ink-soft);}
+  .akintro b{color:var(--ink);font-family:var(--rounded);font-weight:700;}
+  .akgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .akcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;break-inside:avoid;}
+  .akcard.t-love{border-top:4px solid #f0608c;} .akcard.t-mom{border-top:4px solid #16a85e;}
+  .akcard.t-bestie{border-top:4px solid #8b5cf6;} .akcard.t-work{border-top:4px solid #3b7fc4;}
+  .akcard.t-club{border-top:4px solid #ef8a3c;}
+  .akhead{padding:11px 16px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:8px;}
+  .akhead .nm{font-family:var(--rounded);font-weight:800;font-size:15px;}
+  .akhead .rl{font-size:11.5px;color:var(--ink-soft);}
+  .akhead .badge{margin-left:auto;font-family:var(--ios);font-size:10px;font-weight:600;letter-spacing:.05em;color:#fff;background:#8a8593;border-radius:5px;padding:2px 7px;}
+  .akrow{display:flex;gap:12px;align-items:flex-start;padding:9px 16px;border-bottom:1px dashed var(--line);}
+  .akrow:last-child{border-bottom:0;}
+  .akrow .em{font-size:22px;flex:0 0 auto;min-width:2.4em;}
+  .akrow .who2{font-size:10.5px;color:#a8a2b0;font-family:var(--rounded);font-weight:700;margin-bottom:1px;}
+  .akrow .en{font-family:var(--rounded);font-weight:700;font-size:14px;line-height:1.3;}
+  .akrow .jp{font-size:12.5px;color:var(--ink-soft);}
+
+  /* ---------- reference panel ---------- */
+  .refpanel{max-width:1040px;margin:0 auto;padding:0 20px;}
+  .refinner{background:#2b2730;border-radius:0 0 20px 20px;padding:16px 18px 8px;color:#fff;box-shadow:0 18px 30px -22px rgba(20,10,30,.7);}
+  .refinner .rtop{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:11px;}
+  .refinner .rtop b{font-family:var(--rounded);font-weight:800;font-size:14px;}
+  .refinner .rtop span{color:#b9b2c4;font-size:12px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{background:#36313d;border:1px solid #443e4f;border-radius:12px;padding:8px 11px;display:flex;gap:9px;flex:1 1 210px;min-width:190px;}
+  .chip .e{font-size:20px;flex:0 0 auto;}
+  .chip .d{font-size:12px;color:#ded8e6;}
+  .chip .d b{color:#fff;font-family:var(--rounded);font-weight:700;}
+  .chip.warn{border-color:#7a5a2e;background:#3a322a;}
+  .chip.warn .d b{color:#ffcf8f;}
+
+  /* ---------- phone ---------- */
+  .phone{--accent:#888;--soft:#eee;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 32px -20px rgba(40,30,50,.45);}
+  .statusbar{background:#1f1c24;color:#fff;font-family:var(--rounded);font-weight:500;font-size:11px;display:flex;justify-content:space-between;padding:6px 16px;}
+  .chathead{background:var(--soft);padding:11px 16px;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(0,0,0,.05);}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:18px;flex:0 0 auto;}
+  .chathead .who{font-family:var(--rounded);font-weight:700;font-size:15px;color:#2b2730;line-height:1.1;}
+  .chathead .role{font-size:11.5px;color:var(--ink-soft);}
+  .thread{padding:15px 14px;display:flex;flex-direction:column;gap:11px;flex:1;}
+  .msg{display:flex;flex-direction:column;max-width:84%;transition:opacity .2s,transform .2s;}
+  .msg.in{align-self:flex-start;align-items:flex-start;}
+  .msg.out{align-self:flex-end;align-items:flex-end;}
+  .fromname{font-size:11px;color:var(--ink-soft);font-family:var(--rounded);font-weight:700;margin:0 0 2px 6px;}
+  .bubble{font-size:24px;line-height:1.25;padding:9px 14px;border-radius:20px;word-break:break-word;}
+  .msg.in .bubble{background:#f1eff2;border-bottom-left-radius:6px;color:#2b2730;}
+  .msg.out .bubble{background:var(--accent);border-bottom-right-radius:6px;color:#fff;}
+
+  .thread.focusing .msg{opacity:.32;}
+  .thread.focusing .msg.active{opacity:1;transform:scale(1.02);}
+  .thread.focusing .msg.active .bubble{box-shadow:0 0 0 3px var(--accent);}
+
+  /* ---------- editable answer line ---------- */
+  .ans{
+    margin-top:6px;width:min(30ch,72vw);min-height:24px;font-family:var(--body);font-size:13px;
+    line-height:1.4;color:#2b2730;border-bottom:1.5px solid #d8d3de;padding:2px 5px;outline:none;
+    border-radius:3px 3px 0 0;transition:border-color .15s,background .15s;
+  }
+  .msg.out .ans{text-align:right;}
+  .ans:hover{background:#faf8fb;}
+  .ans:focus{border-color:var(--accent);background:#fff;}
+  .ans:empty:before{content:attr(data-ph);color:#bbb5c2;font-style:italic;}
+
+  /* ---------- SLIDES ---------- */
+  .deck{display:flex;flex-direction:column;gap:16px;}
+  .deckhint{font-size:13.5px;color:var(--ink-soft);text-align:center;margin:-6px 0 0;}
+  .stage{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 16px 40px -26px rgba(40,30,50,.5);}
+  .slidekick{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+  .slidekick .tag{font-family:var(--rounded);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+  .slidekick .crumb{font-size:12.5px;color:var(--ink-soft);margin-left:auto;}
+  .slidegrid{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:24px;align-items:start;}
+  .slidegrid.solo{grid-template-columns:minmax(0,420px);justify-content:center;}
+  .prompt{font-family:var(--rounded);font-weight:800;font-size:22px;line-height:1.25;margin:2px 0 10px;}
+  .prompt .sub{display:block;font-family:var(--body);font-weight:400;font-size:14px;color:var(--ink-soft);margin-top:6px;}
+  .qline{font-family:var(--rounded);font-weight:700;font-size:16px;margin:0 0 12px;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:.14s;font-family:var(--body);}
+  .opt:hover{border-color:var(--accent);transform:translateY(-1px);}
+  .opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .opt .pick{flex:0 0 26px;height:26px;border-radius:8px;background:var(--soft);color:var(--accent);font-family:var(--rounded);font-weight:800;font-size:13px;display:grid;place-items:center;}
+  .opt .txt .en{font-family:var(--rounded);font-weight:700;font-size:15px;color:var(--ink);}
+  .opt .txt .jp{font-size:13px;color:var(--ink-soft);margin-top:1px;}
+  .opt.correct{border-color:#16a85e;background:#eafaf1;}
+  .opt.correct .pick{background:#16a85e;color:#fff;}
+  .opt.wrong{border-color:#e0b4c2;background:#fdf0f4;opacity:.85;}
+  .opt.wrong .pick{background:#e0708f;color:#fff;}
+  .opt[disabled]{cursor:default;}
+  .opt[disabled]:hover{transform:none;}
+  .why{margin-top:14px;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#2b2730;display:none;}
+  .why.show{display:block;animation:fade .25s ease;}
+  .why b{font-family:var(--rounded);font-weight:700;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;}}
+  .recaprow{display:flex;justify-content:space-between;gap:10px;padding:7px 6px;border-bottom:1px dashed var(--line);}
+  .recaprow:last-child{border-bottom:0;}
+  .recaprow .em{font-size:22px;flex:0 0 auto;}
+  .recaprow .tr .en{font-family:var(--rounded);font-weight:700;font-size:14px;}
+  .recaprow .tr .jp{font-size:12.5px;color:var(--ink-soft);}
+  .deckbar{display:flex;align-items:center;gap:12px;justify-content:center;}
+  .navbtn{font-family:var(--ios);font-weight:600;font-size:15px;border-radius:10px;border:0;background:rgba(118,118,128,.12);color:#1c1c1e;padding:11px 22px;cursor:pointer;transition:.15s;}
+  .navbtn:hover{background:rgba(118,118,128,.2);}
+  .navbtn:disabled{opacity:.35;cursor:default;}
+  .dots{display:flex;gap:6px;align-items:center;}
+  .dot{width:8px;height:8px;border-radius:50%;background:#d2cdd8;}
+  .dot.on{background:var(--accent,#26242b);transform:scale(1.35);}
+
+  /* ---------- worksheet ---------- */
+  .wsintro{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 18px;margin-bottom:18px;font-size:14px;color:var(--ink-soft);}
+  .wsintro b{color:var(--ink);font-family:var(--rounded);font-weight:700;}
+  .wsintro .tip{display:block;margin-top:7px;font-size:12.5px;color:#8a8593;}
+  .namebar{display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 16px;margin-bottom:20px;font-family:var(--rounded);font-weight:700;font-size:14px;color:var(--ink-soft);}
+  .namebar .nf{min-width:140px;border-bottom:1.5px solid #c9c4d0;padding:2px 6px;outline:none;font-family:var(--body);font-weight:400;color:var(--ink);}
+  .namebar .nf:empty:before{content:attr(data-ph);color:#bbb5c2;font-style:italic;font-weight:400;}
+  .namebar .nf:focus{border-color:var(--blue);}
+  .phones{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .phonefoot{padding:9px 14px 13px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink-soft);background:#fbfafc;}
+  .phonefoot b{color:var(--accent);font-family:var(--rounded);font-weight:700;}
+  .make{margin-top:24px;background:#fff;border:2px dashed #cfc9d6;border-radius:24px;padding:20px 22px;}
+  .make h3{font-family:var(--rounded);font-weight:800;margin:0 0 6px;font-size:18px;}
+  .make p{margin:0 0 14px;color:var(--ink-soft);font-size:14px;}
+  .compose{background:#f6f5f8;border:1px solid var(--line);border-radius:18px;min-height:120px;padding:14px;font-size:22px;line-height:1.5;outline:none;}
+  .compose:empty:before{content:attr(data-ph);color:#bbb5c2;font-size:14px;font-style:italic;}
+  .compose:focus{border-color:var(--blue);background:#fff;}
+
+  .printonly{display:none;}
+
+  @media (max-width:760px){
+    .slidegrid{grid-template-columns:1fr;}
+    .slidegrid.solo{grid-template-columns:1fr;}
+    .phones{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+
+  /* ---------- PRINT (answer key) ---------- */
+  @media print{
+    body{background:#fff;}
+    .topbar,.refpanel,#slides,#worksheet,.akintro{display:none!important;}
+    main{max-width:none;padding:0;}
+    #answerkey[hidden]{display:block!important;}
+    .printonly{display:block;}
+    .printhead{font-family:var(--rounded);font-weight:800;font-size:18px;margin:0 0 12px;}
+    .akgrid{grid-template-columns:1fr 1fr;gap:12px;}
+    .akcard{box-shadow:none;border-color:#999;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Emoji Texts<span class="tag-teacher">TEACHER</span></div>
+  <div class="right">
+    <div class="seg" role="tablist">
+      <button data-tab="slides" class="active" role="tab">Slides</button>
+      <button data-tab="worksheet" role="tab">Worksheet</button>
+      <button data-tab="answerkey" role="tab">Answer Key</button>
+    </div>
+    <button id="refBtn" class="btn-plain" type="button">Tricky emoji</button>
+    <button id="printBtn" class="btn-ios" type="button">Print</button>
+  </div>
+</header>
+
+<div class="refpanel" id="refPanel" hidden>
+  <div class="refinner">
+    <div class="rtop">
+      <b>Looks like one thing… means another</b>
+      <span>“emoji / 絵文字” is a Japanese word — 絵 (picture) + 文字 (character). Japan invented them!</span>
+    </div>
+    <div class="chips">
+      <div class="chip"><span class="e">💀</span><div class="d"><b>Not death.</b> Dying of laughter — that was hilarious.</div></div>
+      <div class="chip"><span class="e">😭</span><div class="d"><b>Not always sad.</b> Often happy / overwhelmed tears.</div></div>
+      <div class="chip"><span class="e">💦</span><div class="d"><b>In Japan:</b> flustered, nervous, trying hard — not literal sweat.</div></div>
+      <div class="chip"><span class="e">😤</span><div class="d"><b>Not angry.</b> Fired up, determined, proud.</div></div>
+      <div class="chip"><span class="e">😏</span><div class="d"><b>Teasing / smug</b>, not serious anger.</div></div>
+      <div class="chip"><span class="e">👍</span><div class="d"><b>Careful!</b> Friendly here, but “k 👍” can feel cold to Westerners.</div></div>
+      <div class="chip"><span class="e">✨</span><div class="d"><b>Emphasis… or sarcasm.</b> Tone decides.</div></div>
+      <div class="chip"><span class="e">👀</span><div class="d"><b>“Ooh, interesting.”</b> I'm watching / tell me more.</div></div>
+      <div class="chip warn"><span class="e">🍑🍆</span><div class="d"><b>Use care.</b> Harmless-looking, but slang online — avoid with people you don't know well.</div></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="slides" class="tabview">
+    <div class="deck">
+      <p class="deckhint">Read the whole chat first, then go line by line. Arrow keys work too.</p>
+      <div class="stage" id="stage"></div>
+      <div class="deckbar">
+        <button class="navbtn" id="prevBtn" type="button">Back</button>
+        <div class="dots" id="dots"></div>
+        <button class="navbtn" id="nextBtn" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="worksheet" class="tabview" hidden>
+    <div class="akintro">The four conversations students decode on paper. Tap <b>Peek</b> on any phone to reveal the model English. Full transcripts are on the <b>Answer Key</b> tab.</div>
+    <div class="phones" id="wsPhones"></div>
+  </section>
+
+  <section id="answerkey" class="tabview" hidden>
+    <div class="printonly"><h2 class="printhead">Emoji Texts — Answer Key &amp; Transcripts</h2></div>
+    <div class="akintro">Model translations for every line. The slide conversations show the <b>correct multiple-choice answer</b> + Japanese; the worksheet conversations show the model English. Press <b>Print</b> for a paper copy.</div>
+    <div class="akgrid" id="akGrid"></div>
+  </section>
+</main>
+
+<script>
+/* =========================================================
+   Slideshow conversations. Edit freely.
+   Wrong answers are the literal western misreadings on purpose.
+   ========================================================= */
+const CONVOS = [
+  {
+    id:"club", theme:"t-club", avatar:"🏐", who:"バレー部", role:"Club group chat · 部活", group:true, time:"21:40",
+    lines:[
+      {from:"キャプテン", side:"in", emoji:"🏐⏰6️⃣🌅",
+        options:[
+          {en:"Volleyball practice tomorrow at 6 a.m.!", jp:"明日の朝6時にバレーの練習！", correct:true},
+          {en:"Let's watch volleyball at 6.", jp:"6時にバレーを見よう。"},
+          {en:"The volleyball game is at night.", jp:"バレーの試合は夜だよ。"}],
+        why:"⏰ + 🌅 (sunrise) = early morning. 🏐 is volleyball — their club sport."},
+      {from:"みお", side:"in", emoji:"😴😭💦",
+        options:[
+          {en:"So sleepy… I can't even!", jp:"眠すぎて無理〜！", correct:true},
+          {en:"I'm crying because I'm sad.", jp:"悲しくて泣いている。"},
+          {en:"I'm sweating from exercise.", jp:"運動で汗をかいた。"}],
+        why:"Here 😭 means overwhelmed, not sad, and 💦 means flustered or struggling — not real sweat."},
+      {from:null, side:"out", emoji:"😩📚⏳",
+        options:[
+          {en:"Ugh, I still have so much to study.", jp:"うわ〜まだ勉強がいっぱい。", correct:true},
+          {en:"I love reading slowly.", jp:"ゆっくり読書するのが好き。"},
+          {en:"The library closes soon.", jp:"図書館がもうすぐ閉まる。"}],
+        why:"📚 = studying, 😩 = ugh / overwhelmed, ⏳ = running out of time."},
+      {from:"キャプテン", side:"in", emoji:"💪🔥😤",
+        options:[
+          {en:"Come on, we can do it — let's go!", jp:"がんばろう、できる、いくよ！", correct:true},
+          {en:"I'm so angry at everyone.", jp:"みんなに怒ってる。"},
+          {en:"I am too tired to move.", jp:"疲れて動けない。"}],
+        why:"😤 looks angry but it means fired up and determined. 💪🔥 add that “let's fight!” motivation."},
+      {from:null, side:"out", emoji:"🆗👍⏰6️⃣",
+        options:[
+          {en:"Okay, got it! See you at six.", jp:"了解！6時にね。", correct:true},
+          {en:"No, I can't come at 6.", jp:"6時は行けない。"},
+          {en:"Maybe I will come later.", jp:"あとで行くかも。"}],
+        why:"🆗👍 = agreement. Note 👍 feels warm and friendly in Japan — but to some Westerners “k 👍” can sound cold."}
+    ]
+  },
+  {
+    id:"sister", theme:"t-love", avatar:"🎀", who:"妹", role:"Little sister · 妹", group:false, time:"18:20",
+    lines:[
+      {from:null, side:"in", emoji:"🙏🥺👉👈",
+        options:[
+          {en:"Pretty please, can you do me a favor?", jp:"お願い、ちょっといい？", correct:true},
+          {en:"I'm praying at a shrine.", jp:"神社でお祈りしている。"},
+          {en:"I'm pointing — you're it!", jp:"指さしてるよ、鬼だよ！"}],
+        why:"🙏 = please, and 🥺👉👈 = shy, nervous begging — the classic “pretty please” face."},
+      {from:null, side:"in", emoji:"🍩🍓➡️🏠❓",
+        options:[
+          {en:"Can you bring some sweets home?", jp:"お菓子買って帰ってきて？", correct:true},
+          {en:"Let's eat strawberries at the park.", jp:"公園でいちご食べよう。"},
+          {en:"The donut shop is closed.", jp:"ドーナツ屋は閉まってる。"}],
+        why:"🍩🍓 = sweets, ➡️🏠 = bring them home."},
+      {from:null, side:"out", emoji:"😏💰❓",
+        options:[
+          {en:"Oh really? What's in it for me?", jp:"へぇ〜、私には何があるの？", correct:true},
+          {en:"I have no money at all.", jp:"お金が全然ない。"},
+          {en:"I'm very serious and angry.", jp:"すごく真剣で怒ってる。"}],
+        why:"😏 means teasing or smug, not anger. She's playing hard to get!"},
+      {from:null, side:"in", emoji:"🙏🎁🤝",
+        options:[
+          {en:"Please! I'll get you a present — deal?", jp:"お願い！プレゼントあげるから、ね？", correct:true},
+          {en:"Keep my secret, okay?", jp:"秘密にしてね。"},
+          {en:"I'm wrapping a gift for school.", jp:"学校用のプレゼントを包んでる。"}],
+        why:"🤝 = a deal, 🎁 = a present. Negotiation, sibling style."},
+      {from:null, side:"out", emoji:"🤣🆗🍩",
+        options:[
+          {en:"Hahaha okay fine — I'll get the donut!", jp:"あはは、わかった、ドーナツ買うね！", correct:true},
+          {en:"That's not funny, no.", jp:"面白くない、ダメ。"},
+          {en:"I'm laughing at the donut shape.", jp:"ドーナツの形に笑ってる。"}],
+        why:"🤣 = laughing, amused agreement (“okay, you win”), 🆗 = yes."}
+    ]
+  }
+];
+
+/* worksheet conversations (with model English) */
+const SHEETS = [
+  {theme:"t-love", avatar:"❤️", who:"りく", role:"Boyfriend · 彼氏", time:"9:41",
+   foot:"<b>Register:</b> sweet, teasing. How does “sorry” sound to someone you love?",
+   lines:[
+    ["in","👋😄☀️","Hey! Good morning, what a nice day!"],
+    ["in","🎬🍿❓","Do you want to go see a movie today?"],
+    ["in","🥺👉👈","Pretty please…? (shy)"],
+    ["out","👋💕","Hi! Aw, I love you."],
+    ["out","😭🙏🏐","I'm so sorry — I have volleyball practice."],
+    ["out","📚😩💯","And a huge test is coming up, ugh."],
+    ["in","😮😢","Oh no, that's too bad."],
+    ["in","💪✨🔥","You've got this — good luck, fight!"],
+    ["in","📞🌙❓","Can I call you tonight?"],
+    ["out","🥰👌","Yes, I'd love that."],
+    ["out","⏰9️⃣📞💕","Let's talk at nine. Love you!"]]},
+  {theme:"t-mom", avatar:"🏠", who:"ママ", role:"Mom · 親", time:"18:02",
+   foot:"<b>Register:</b> caring but a little naggy. “I'm on my way, don't worry.”",
+   lines:[
+    ["in","📍❓😟","Where are you? I'm a bit worried."],
+    ["in","🕕🌆","It's already six and getting dark."],
+    ["out","🏫📚💦","I'm still at school, studying hard."],
+    ["in","🍚🍛❓","Have you eaten? Dinner's ready."],
+    ["in","🏠🙏","Please come home soon."],
+    ["out","🙇‍♀️🚲⏳","Sorry! I'm biking home, about thirty minutes."],
+    ["in","🚲⚠️🌙","Be careful, it's dark out there."],
+    ["in","❤️","Love you."],
+    ["out","👍❤️","Okay — love you too!"]]},
+  {theme:"t-bestie", avatar:"⭐", who:"ゆい", role:"Best friend · 親友", time:"21:15",
+   foot:"<b>Register:</b> fast, casual, excited. Slang is fine — “OMG, no way!”",
+   lines:[
+    ["in","😱😱😱","Oh my gosh!!!"],
+    ["in","👀💬❗","I have to tell you something — did you hear?"],
+    ["out","👀❓❓","What?? Tell me, tell me!"],
+    ["in","🧍‍♀️💘🧍‍♂️","Someone has a crush on someone!"],
+    ["in","🤫","But keep it a secret, okay?"],
+    ["out","🤯😆","No way, that's amazing!"],
+    ["out","🧋☕❓","Let's get bubble tea this weekend?"],
+    ["in","💯✨😭","Yes, totally… but ugh."],
+    ["in","😴📚🏃‍♀️","I'm exhausted — so much studying and running around."],
+    ["out","🤝☕➡️💤","Deal: coffee, then a nap!"],
+    ["in","🤣🤣👍","Hahaha, perfect."]]},
+  {theme:"t-work", avatar:"☕", who:"田中さん", role:"Co-worker · バイト先", time:"15:30",
+   foot:"<b>Register:</b> the most polite. Softeners matter — “Of course, happy to help.”",
+   lines:[
+    ["in","🙏🙏😭","I'm so sorry to ask this…"],
+    ["in","🤒🤧","I'm not feeling well — I'm sick."],
+    ["in","📅➡️🆘❓","Could you possibly take my shift?"],
+    ["out","😟❓","Oh no, when is it?"],
+    ["in","🌙6️⃣➡️🔟","Tonight, six to ten."],
+    ["out","📚😩💦","I have a test, so that's tough…"],
+    ["out","🆗👍","…but okay, I can do it."],
+    ["in","🙏😭🙇‍♀️","Thank you so much, I really appreciate it!"],
+    ["in","🍩☕🎁","I'll treat you to coffee and a donut!"],
+    ["out","🤝😊","It's a deal, no problem!"]]}
+];
+
+const $=s=>document.querySelector(s);
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function threadHTML(c, opts={}){
+  const active = opts.active==null?-1:opts.active;
+  const showT = !!opts.translations;
+  let rows='';
+  c.lines.forEach((ln,i)=>{
+    const trg = ln.options ? ln.options.find(o=>o.correct) : null;
+    const cls='msg '+ln.side+(i===active?' active':'');
+    rows+=`<div class="${cls}">`;
+    if(ln.from && ln.side==='in') rows+=`<div class="fromname">${esc(ln.from)}</div>`;
+    rows+=`<div class="bubble">${ln.emoji}</div>`;
+    if(showT && trg) rows+=`<div class="say" style="display:block;font-size:11.5px;color:var(--ink-soft);margin-top:4px;font-style:italic">${esc(trg.en)}</div>`;
+    rows+=`</div>`;
+  });
+  return `<div class="phone ${c.theme}">
+    <div class="statusbar"><span>${c.time||'9:41'}</span><span>📶 🔋 100%</span></div>
+    <div class="chathead"><div class="avatar">${c.avatar}</div>
+      <div><div class="who">${esc(c.who)}</div><div class="role">${esc(c.role)}</div></div></div>
+    <div class="thread ${active>=0?'focusing':''}">${rows}</div>
+  </div>`;
+}
+
+/* ---------- deck ---------- */
+const slides=[];
+CONVOS.forEach(c=>{ slides.push({type:'intro',c}); c.lines.forEach((ln,i)=>slides.push({type:'line',c,i})); slides.push({type:'recap',c}); });
+const state={cur:0, answers:{}};
+const key=(id,i)=>id+':'+i;
+
+function renderSlide(){
+  const s=slides[state.cur], c=s.c, stage=$('#stage');
+  stage.className='stage '+c.theme;
+  let html='', total=c.lines.length;
+  if(s.type==='intro'){
+    html=`<div class="slidekick"><span class="tag">${esc(c.role)}</span><span class="crumb">Read it together first</span></div>
+      <div class="slidegrid solo"><div>${threadHTML(c)}
+      <p class="prompt" style="text-align:center;margin-top:16px">🤔 Any idea what they're saying?
+      <span class="sub">Read the whole chat out loud. Then press <b>Next</b> to decode it line by line.</span></p></div></div>`;
+  } else if(s.type==='line'){
+    const ln=c.lines[s.i], k=key(c.id,s.i), ans=state.answers[k];
+    const opts=ln.options.map((o,oi)=>{
+      let extra=''; let dis='';
+      if(ans!=null){ dis='disabled'; if(o.correct) extra=' correct'; else if(oi===ans) extra=' wrong'; }
+      const mark = (ans!=null) ? (o.correct?'✓':(oi===ans?'✕':String.fromCharCode(65+oi))) : String.fromCharCode(65+oi);
+      return `<button class="opt${extra}" data-oi="${oi}" ${dis}>
+        <span class="pick">${mark}</span>
+        <span class="txt"><span class="en">${esc(o.en)}</span><span class="jp">${esc(o.jp)}</span></span></button>`;
+    }).join('');
+    html=`<div class="slidekick"><span class="tag">${esc(c.who)}</span><span class="crumb">Line ${s.i+1} of ${total}</span></div>
+      <div class="slidegrid"><div>${threadHTML(c,{active:s.i})}</div>
+      <div><p class="qline">What does this line mean? <span style="color:var(--ink-soft);font-weight:400;font-size:13px">この行の意味は？</span></p>
+      <div class="options" id="opts">${opts}</div>
+      <div class="why ${ans!=null?'show':''}" id="why"><b>💡 </b>${ln.why}</div></div></div>`;
+  } else {
+    let rows='';
+    c.lines.forEach(ln=>{const t=ln.options.find(o=>o.correct);
+      rows+=`<div class="recaprow"><span class="em">${ln.emoji}</span><div class="tr" style="text-align:right"><div class="en">${esc(t.en)}</div><div class="jp">${esc(t.jp)}</div></div></div>`;});
+    html=`<div class="slidekick"><span class="tag">${esc(c.who)}</span><span class="crumb">Full translation 📖</span></div>
+      <div class="slidegrid"><div>${threadHTML(c,{translations:true})}</div>
+      <div><p class="qline">The whole conversation 🗣️</p>${rows}
+      <p class="why show" style="margin-top:14px"><b>Now you:</b> read it aloud, both roles, as naturally as you can.</p></div></div>`;
+  }
+  stage.innerHTML=html;
+  if(s.type==='line'){
+    const k=key(c.id,s.i);
+    stage.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{
+      if(state.answers[k]!=null) return; state.answers[k]=parseInt(btn.dataset.oi,10); renderSlide();
+    }));
+  }
+  const dotsEl=$('#dots');
+  dotsEl.innerHTML=slides.map((_,i)=>`<span class="dot ${i===state.cur?'on':''}"></span>`).join('');
+  dotsEl.style.setProperty('--accent', getComputedStyle(stage).getPropertyValue('--accent'));
+  $('#prevBtn').disabled=state.cur===0; $('#nextBtn').disabled=state.cur===slides.length-1;
+}
+function go(n){ state.cur=Math.max(0,Math.min(slides.length-1,state.cur+n)); renderSlide(); }
+
+/* ---------- worksheet (teacher: Peek) ---------- */
+function renderWorksheet(){
+  $('#wsPhones').innerHTML = SHEETS.map(c=>{
+    let rows='';
+    c.lines.forEach(([side,em,say])=>{
+      rows+=`<div class="msg ${side}"><div class="bubble">${em}</div><div class="say">${esc(say)}</div></div>`;
+    });
+    return `<article class="phone ${c.theme}">
+      <div class="statusbar"><span>${c.time}</span><span>📶 🔋 100%</span></div>
+      <div class="chathead"><div class="avatar">${c.avatar}</div>
+        <div><div class="who">${esc(c.who)}</div><div class="role">${esc(c.role)}</div></div>
+        <button class="keybtn" type="button" aria-pressed="false">Peek</button></div>
+      <div class="thread">${rows}</div>
+      <div class="phonefoot">${c.foot}</div>
+    </article>`;
+  }).join('');
+  $('#wsPhones').querySelectorAll('.keybtn').forEach(btn=>btn.addEventListener('click',()=>{
+    const ph=btn.closest('.phone'); const on=ph.classList.toggle('show-key');
+    btn.setAttribute('aria-pressed',on?'true':'false'); btn.textContent=on?'Hide':'Peek';
+  }));
+}
+
+/* ---------- answer key ---------- */
+function renderAnswerKey(){
+  let html='';
+  CONVOS.forEach(c=>{
+    let rows='';
+    c.lines.forEach(ln=>{
+      const t=ln.options.find(o=>o.correct);
+      const who2 = (c.group && ln.from) ? `<div class="who2">${esc(ln.from)}</div>` : (ln.side==='out'?`<div class="who2">私</div>`:'');
+      rows+=`<div class="akrow"><span class="em">${ln.emoji}</span><div>${who2}<div class="en">${esc(t.en)}</div><div class="jp">${esc(t.jp)}</div></div></div>`;
+    });
+    html+=`<div class="akcard ${c.theme}"><div class="akhead"><span class="nm">${esc(c.who)}</span><span class="rl">${esc(c.role)}</span><span class="badge">SLIDES</span></div>${rows}</div>`;
+  });
+  SHEETS.forEach(c=>{
+    let rows='';
+    c.lines.forEach(([side,em,say])=>{
+      const who2 = side==='out'?`<div class="who2">私</div>`:`<div class="who2">${esc(c.who)}</div>`;
+      rows+=`<div class="akrow"><span class="em">${em}</span><div>${who2}<div class="en">${esc(say)}</div></div></div>`;
+    });
+    html+=`<div class="akcard ${c.theme}"><div class="akhead"><span class="nm">${esc(c.who)}</span><span class="rl">${esc(c.role)}</span><span class="badge">WORKSHEET</span></div>${rows}</div>`;
+  });
+  $('#akGrid').innerHTML=html;
+}
+
+/* ---------- controls ---------- */
+function showTab(name){
+  document.querySelectorAll('.seg [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  $('#slides').hidden = name!=='slides';
+  $('#worksheet').hidden = name!=='worksheet';
+  $('#answerkey').hidden = name!=='answerkey';
+}
+document.querySelectorAll('.seg [data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('#refBtn').addEventListener('click',()=>{ const p=$('#refPanel'); p.hidden=!p.hidden; });
+$('#printBtn').addEventListener('click',()=>{ showTab('answerkey'); $('#refPanel').hidden=true; setTimeout(()=>window.print(),150); });
+$('#prevBtn').addEventListener('click',()=>go(-1));
+$('#nextBtn').addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{
+  if($('#slides').hidden) return;
+  const ed=document.activeElement && document.activeElement.isContentEditable; if(ed) return;
+  if(e.key==='ArrowRight') go(1);
+  else if(e.key==='ArrowLeft') go(-1);
+  else if(['1','2','3'].includes(e.key)){ const s=slides[state.cur]; if(s.type==='line'){ const b=document.querySelectorAll('#opts .opt')[+e.key-1]; if(b && !b.disabled) b.click(); } }
+});
+
+renderSlide();
+renderWorksheet();
+renderAnswerKey();
+</script>
+</body>
+</html>
